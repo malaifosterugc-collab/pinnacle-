@@ -50,16 +50,62 @@
   }
 
   .pw-logo-wrap {
-    width: 72px; height: 72px; border-radius: 20px;
-    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    width: 88px; height: 88px; border-radius: 24px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 2rem; margin-bottom: 1rem;
-    box-shadow: 0 8px 32px rgba(108,99,255,.4);
+    margin-bottom: 1.25rem;
+    filter: drop-shadow(0 12px 40px rgba(108,99,255,.5));
   }
 
-  .pw-brand { font-size: 2.2rem; font-weight: 900; letter-spacing: -1px;
-    background: linear-gradient(135deg, #fff, var(--brand-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .pw-tagline { color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; margin-bottom: 2rem; text-align: center; line-height: 1.5; }
+  .pw-brand {
+    font-size: 2rem; font-weight: 900; letter-spacing: 6px; text-transform: uppercase;
+    color: #fff; margin-bottom: 0.15rem;
+  }
+  .pw-tagline { color: var(--muted); font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase;
+    margin-top: 0.2rem; margin-bottom: 2rem; text-align: center; }
+
+  .btn-explore {
+    width: 100%; max-width: 360px; padding: 0.85rem;
+    background: transparent; border: none;
+    color: var(--muted); font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; letter-spacing: 0.5px;
+    text-decoration: underline; text-underline-offset: 3px;
+    transition: color 0.15s; margin-top: 0.25rem;
+  }
+  .btn-explore:hover { color: var(--text); }
+
+  /* ── FREE MODE UPGRADE BANNER ── */
+  #free-banner {
+    display: none; position: sticky; top: 0; z-index: 200;
+    background: linear-gradient(135deg, #1a1830, #0f0e20);
+    border-bottom: 1px solid var(--brand);
+    padding: 0.65rem 1.25rem;
+    display: none; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  #free-banner.show { display: flex; }
+  .fb-text { font-size: 0.78rem; color: var(--brand-light); font-weight: 500; }
+  .fb-btn { flex-shrink: 0; background: var(--brand); border: none; color: #fff;
+    font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.9rem;
+    border-radius: 999px; cursor: pointer; letter-spacing: 0.5px; white-space: nowrap; }
+
+  /* ── SOFT PAYWALL MODAL ── */
+  #soft-paywall {
+    display: none; position: fixed; inset: 0; z-index: 900;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    align-items: flex-end; justify-content: center;
+  }
+  #soft-paywall.show { display: flex; }
+  .sp-sheet {
+    background: #0f0e20; border: 1px solid var(--border);
+    border-radius: 24px 24px 0 0; padding: 2rem 1.5rem 2.5rem;
+    width: 100%; max-width: 480px; text-align: center;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .sp-gem { margin-bottom: 1rem; filter: drop-shadow(0 8px 24px rgba(108,99,255,.5)); }
+  .sp-title { font-size: 1.3rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .sp-sub { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 1.5rem; }
+  .sp-dismiss { background: none; border: none; color: var(--muted); font-size: 0.8rem;
+    cursor: pointer; margin-top: 1rem; text-decoration: underline; text-underline-offset: 3px; }
 
   .feature-list { list-style: none; width: 100%; max-width: 360px; margin-bottom: 1.75rem; }
   .feature-list li { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
@@ -120,8 +166,8 @@
     display: flex; align-items: center; justify-content: space-between;
   }
   .topbar-logo { display: flex; align-items: center; gap: 0.6rem; }
-  .logo-icon { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
-  .logo-name { font-size: 1.2rem; font-weight: 900; letter-spacing: -0.5px; background: linear-gradient(135deg, #fff, var(--brand-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .logo-icon { width: 34px; height: 34px; border-radius: 9px; overflow: hidden; flex-shrink: 0; }
+  .logo-name { font-size: 1rem; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; color: #fff; }
   .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
   .streak-pill { display: flex; align-items: center; gap: 0.3rem; background: rgba(255,107,107,.1); border: 1px solid rgba(255,107,107,.3); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.8rem; font-weight: 700; color: var(--accent); }
   .avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.78rem; cursor: pointer; color: #fff; }
@@ -361,9 +407,27 @@
 
 <!-- ==================== PAYWALL ==================== -->
 <div id="paywall">
-  <div class="pw-logo-wrap">⛰️</div>
+  <div class="pw-logo-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="88" height="88">
+      <defs>
+        <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c74ff"/><stop offset="100%" stop-color="#4c44d4"/></linearGradient>
+        <linearGradient id="pl" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2a2570"/><stop offset="100%" stop-color="#4a44c0"/></linearGradient>
+        <linearGradient id="pr" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6c63ff"/><stop offset="100%" stop-color="#9d97ff"/></linearGradient>
+        <linearGradient id="pt" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#8880ff"/><stop offset="100%" stop-color="#c4c1ff"/></linearGradient>
+        <linearGradient id="ps" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity=".9"/><stop offset="100%" stop-color="#a89fff" stop-opacity=".2"/></linearGradient>
+      </defs>
+      <rect width="88" height="88" rx="20" fill="url(#pbg)"/>
+      <polygon points="44,14 10,62 44,70" fill="url(#pl)" opacity=".92"/>
+      <polygon points="44,14 44,70 78,62" fill="url(#pr)" opacity=".92"/>
+      <polygon points="44,14 24,44 64,44" fill="url(#pt)" opacity=".92"/>
+      <polygon points="44,14 30,40 44,45" fill="#4a42d0" opacity=".9"/>
+      <polygon points="44,14 44,45 58,40" fill="#8880ff" opacity=".9"/>
+      <polygon points="44,14 41,30 47,30" fill="url(#ps)"/>
+      <circle cx="44" cy="14" r="4" fill="#fff" opacity=".95"/>
+    </svg>
+  </div>
   <div class="pw-brand">Pinnacle</div>
-  <div class="pw-tagline">The only fitness app that syncs your nutrition<br>to your exact workout — in real time.</div>
+  <div class="pw-tagline">Train · Eat · Recover</div>
 
   <ul class="feature-list">
     <li><span class="fi-icon">⚡</span><div><span class="fi-title">AI Workout Generator</span><span class="fi-desc">Custom sessions by muscle group, level & equipment</span></div></li>
@@ -391,14 +455,37 @@
   <button class="btn-cta" id="stripe-btn" onclick="handleSubscribe()">Start My Free Trial →</button>
   <div class="stripe-loading" id="stripe-loading"><div class="spin"></div> Saving your spot…</div>
   <button class="btn-ghost" onclick="enterApp()">Restore Purchase</button>
+  <button class="btn-explore" onclick="exploreApp()">Explore the app first →</button>
   <p class="pw-terms">By continuing you agree to our Terms of Service and Privacy Policy. Subscription auto-renews at $14.99/month after the trial unless cancelled at least 24 hours before the end of the trial period.</p>
 </div>
 
 <!-- ==================== APP ==================== -->
 <div id="app">
+  <!-- FREE MODE UPGRADE BANNER -->
+  <div id="free-banner">
+    <span class="fb-text">⛰️ You're exploring Pinnacle free — unlock everything for $14.99/mo</span>
+    <button class="fb-btn" onclick="showSoftPaywall()">Upgrade</button>
+  </div>
+
   <div class="topbar">
     <div class="topbar-logo">
-      <div class="logo-icon">⛰️</div>
+      <div class="logo-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="34" height="34">
+          <defs>
+            <linearGradient id="tbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c74ff"/><stop offset="100%" stop-color="#4c44d4"/></linearGradient>
+            <linearGradient id="tl" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2a2570"/><stop offset="100%" stop-color="#4a44c0"/></linearGradient>
+            <linearGradient id="tr" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6c63ff"/><stop offset="100%" stop-color="#9d97ff"/></linearGradient>
+            <linearGradient id="tt" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#8880ff"/><stop offset="100%" stop-color="#c4c1ff"/></linearGradient>
+          </defs>
+          <rect width="88" height="88" rx="20" fill="url(#tbg)"/>
+          <polygon points="44,14 10,62 44,70" fill="url(#tl)" opacity=".92"/>
+          <polygon points="44,14 44,70 78,62" fill="url(#tr)" opacity=".92"/>
+          <polygon points="44,14 24,44 64,44" fill="url(#tt)" opacity=".92"/>
+          <polygon points="44,14 30,40 44,45" fill="#4a42d0" opacity=".9"/>
+          <polygon points="44,14 44,45 58,40" fill="#8880ff" opacity=".9"/>
+          <circle cx="44" cy="14" r="4" fill="#fff" opacity=".95"/>
+        </svg>
+      </div>
       <div class="logo-name">Pinnacle</div>
     </div>
     <div class="topbar-right">
@@ -629,7 +716,14 @@
     <!-- PROFILE -->
     <div class="screen" id="screen-profile">
       <div class="profile-top">
-        <div class="profile-av">⛰️</div>
+        <div class="profile-av" style="background:linear-gradient(135deg,#7c74ff,#4c44d4);display:flex;align-items:center;justify-content:center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="40" height="40">
+          <polygon points="44,14 10,62 44,70" fill="#2a2570" opacity=".92"/>
+          <polygon points="44,14 44,70 78,62" fill="#9d97ff" opacity=".92"/>
+          <polygon points="44,14 24,44 64,44" fill="#c4c1ff" opacity=".92"/>
+          <circle cx="44" cy="14" r="4" fill="#fff" opacity=".95"/>
+        </svg>
+      </div>
         <div class="profile-name">Malai Foster</div>
         <div class="profile-badge">⭐ Pinnacle Pro</div>
       </div>
@@ -673,6 +767,33 @@
 
 <div id="toast"></div>
 
+<!-- SOFT PAYWALL MODAL -->
+<div id="soft-paywall">
+  <div class="sp-sheet">
+    <div class="sp-gem">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="64" height="64">
+        <defs>
+          <linearGradient id="spbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c74ff"/><stop offset="100%" stop-color="#4c44d4"/></linearGradient>
+          <linearGradient id="spl" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2a2570"/><stop offset="100%" stop-color="#4a44c0"/></linearGradient>
+          <linearGradient id="spr" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6c63ff"/><stop offset="100%" stop-color="#9d97ff"/></linearGradient>
+          <linearGradient id="spt" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#8880ff"/><stop offset="100%" stop-color="#c4c1ff"/></linearGradient>
+        </defs>
+        <rect width="88" height="88" rx="20" fill="url(#spbg)"/>
+        <polygon points="44,14 10,62 44,70" fill="url(#spl)" opacity=".92"/>
+        <polygon points="44,14 44,70 78,62" fill="url(#spr)" opacity=".92"/>
+        <polygon points="44,14 24,44 64,44" fill="url(#spt)" opacity=".92"/>
+        <polygon points="44,14 30,40 44,45" fill="#4a42d0" opacity=".9"/>
+        <polygon points="44,14 44,45 58,40" fill="#8880ff" opacity=".9"/>
+        <circle cx="44" cy="14" r="4" fill="#fff" opacity=".95"/>
+      </svg>
+    </div>
+    <div class="sp-title">Ready to go all in?</div>
+    <div class="sp-sub">You've seen what Pinnacle can do. Unlock Meal Sync, Daily Readiness, Progress Tracking and everything else — 7 days free.</div>
+    <button class="btn-cta" style="max-width:100%;margin-bottom:0" onclick="window.location.href='https://buy.stripe.com/14AbIV4G729o6yAesD7kc00'">Start Free Trial · $14.99/mo →</button>
+    <button class="sp-dismiss" onclick="document.getElementById('soft-paywall').classList.remove('show')">Keep exploring</button>
+  </div>
+</div>
+
 <!-- ==================== SCRIPTS ==================== -->
 <script src="https://js.stripe.com/v3/"></script>
 <script>
@@ -685,9 +806,28 @@ const FORMSPREE_ENDPOINT     = 'https://formspree.io/f/xnjryppd';
 // ─────────────────────────────────────────────────────────────────
 
 // ─── PAYWALL / STRIPE ────────────────────────────────────────────
-function enterApp() {
+function enterApp(freeMode) {
   document.getElementById('paywall').style.display = 'none';
   document.getElementById('app').classList.add('visible');
+  if (freeMode) {
+    document.getElementById('free-banner').classList.add('show');
+    // Show soft paywall after they've used 2 features
+    window._freeActions = 0;
+  }
+}
+
+function exploreApp() {
+  enterApp(true);
+}
+
+function trackFreeAction() {
+  if (typeof window._freeActions === 'undefined') return; // subscribed user
+  window._freeActions++;
+  if (window._freeActions >= 2) showSoftPaywall();
+}
+
+function showSoftPaywall() {
+  document.getElementById('soft-paywall').classList.add('show');
 }
 
 // Auto-enter if returning from successful Stripe checkout
@@ -832,6 +972,7 @@ function generateWorkout() {
   });
   document.getElementById('wo-output').style.display = 'block';
   showToast('⚡ Workout generated!');
+  trackFreeAction();
 }
 
 // ─── MEAL SYNC ───────────────────────────────────────────────────
@@ -857,6 +998,7 @@ function syncMeals() {
   document.getElementById('meals-content').style.display='block';
   showScreen('meals');
   showToast('🥗 Meal plan synced!');
+  trackFreeAction();
 }
 
 // ─── READINESS ───────────────────────────────────────────────────
