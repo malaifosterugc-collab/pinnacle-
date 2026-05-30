@@ -680,6 +680,7 @@
 const STRIPE_PUBLISHABLE_KEY = 'pk_live_51Tcu5T9htE7CoQuq0CfwvW56TfM9USik8ZjhQvmt0CEUL5MPkgWxfFAzS6jmPZxvYrsiT1prsNGNd064k1sxi9e900hU67K7tX';
 const STRIPE_PRICE_ID        = 'price_1TcuUg9htE7CoQuqgBs0SEcx';
 const APP_URL                = 'https://pinnacle-ivory.vercel.app';
+const STRIPE_PAYMENT_LINK    = 'https://buy.stripe.com/14AbIV4G729o6yAesD7kc00';
 const FORMSPREE_ENDPOINT     = 'https://formspree.io/f/xnjryppd';
 // ─────────────────────────────────────────────────────────────────
 
@@ -722,36 +723,20 @@ async function handleSubscribe() {
   }
   errEl.style.display = 'none';
 
-  // Dev mode — no Stripe keys yet
-  if (!stripe || STRIPE_PUBLISHABLE_KEY.includes('REPLACE')) {
-    await captureEmail(email);
+  document.getElementById('stripe-btn').style.display = 'none';
+  document.getElementById('stripe-loading').style.display = 'flex';
+
+  // ALWAYS capture email first — guaranteed regardless of what Stripe does
+  await captureEmail(email);
+
+  // If no payment link yet, enter app directly (dev mode)
+  if (!STRIPE_PAYMENT_LINK || STRIPE_PAYMENT_LINK.includes('REPLACE')) {
     enterApp();
     return;
   }
 
-  document.getElementById('stripe-btn').style.display = 'none';
-  document.getElementById('stripe-loading').style.display = 'flex';
-
-  // Capture email to list (non-blocking)
-  captureEmail(email);
-
-  try {
-    const { error } = await stripe.redirectToCheckout({
-      lineItems: [{ price: STRIPE_PRICE_ID, quantity: 1 }],
-      mode: 'subscription',
-      successUrl: APP_URL + '/?subscribed=true',
-      cancelUrl: APP_URL + '/',
-      customerEmail: email,
-      trialPeriodDays: 7,
-      billingAddressCollection: 'auto',
-    });
-    if (error) throw error;
-  } catch (err) {
-    console.error(err);
-    document.getElementById('stripe-btn').style.display = 'block';
-    document.getElementById('stripe-loading').style.display = 'none';
-    showToast('⚠️ Payment error — try again');
-  }
+  // Redirect to Stripe Payment Link — simplest, most reliable method
+  window.location.href = STRIPE_PAYMENT_LINK + '?prefilled_email=' + encodeURIComponent(email);
 }
 </script>
 
