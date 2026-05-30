@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c74ff"/>
+      <stop offset="100%" stop-color="#4c44d4"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+  <!-- Left face (dark) -->
+  <polygon points="100,38 22,152 100,168" fill="#3a32c0" opacity="0.92"/>
+  <!-- Right face (mid) -->
+  <polygon points="100,38 100,168 178,152" fill="#7a74e8" opacity="0.92"/>
+  <!-- Top bright face -->
+  <polygon points="100,38 55,112 145,112" fill="#b8b4ff" opacity="0.92"/>
+  <!-- Inner left highlight -->
+  <polygon points="100,38 67,100 100,108" fill="#5248d8"/>
+  <!-- Inner right highlight -->
+  <polygon points="100,38 100,108 133,100" fill="#9088ff"/>
+  <!-- Bright ridge spine -->
+  <polygon points="100,38 94,82 106,82" fill="#ffffff" opacity="0.72"/>
+  <!-- Summit glow dot -->
+  <circle cx="100" cy="38" r="6" fill="#ffffff" opacity="0.95"/>
+</svg>
